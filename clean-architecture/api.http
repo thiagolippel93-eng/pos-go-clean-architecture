@@ -1,0 +1,54 @@
+### Create Order 1
+POST http://localhost:8000/order
+Content-Type: application/json
+
+{
+  "id": "1",
+  "price": 100.50,
+  "tax": 10.05,
+  "final": 110.55
+}
+
+### Create Order 2
+POST http://localhost:8000/order
+Content-Type: application/json
+
+{
+  "id": "2",
+  "price": 250.00,
+  "tax": 25.00,
+  "final": 275.00
+}
+
+### Create Order 3
+POST http://localhost:8000/order
+Content-Type: application/json
+
+{
+  "id": "3",
+  "price": 75.99,
+  "tax": 7.60,
+  "final": 83.59
+}
+
+### List All Orders (REST)
+GET http://localhost:8000/order
+
+### GraphQL - List Orders
+POST http://localhost:8080/graphql
+Content-Type: application/json
+
+{
+  "query": "{ listOrders { id price tax final } }"
+}
+
+### GraphQL - List Orders (Alternative format)
+GET http://localhost:8080/graphql?query={listOrders{id price tax final}}
+
+### gRPC - List Orders (using grpcurl)
+### Note: Requires grpcurl installed. Run: go install github.com/fullstorydev/grpcurl/cmd/grpcurl@latest
+### Command: grpcurl -plaintext -import-path ./internal/grpc/proto -proto order.proto localhost:50051 pb.OrderService/ListOrders
+grpcurl -plaintext -import-path ./internal/grpc/proto -proto order.proto localhost:50051 pb.OrderService/ListOrders
+
+### gRPC - List available services
+grpcurl -plaintext localhost:50051 list

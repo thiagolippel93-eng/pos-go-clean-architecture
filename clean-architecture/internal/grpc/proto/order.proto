@@ -1,0 +1,23 @@
+// internal/grpc/proto/order.proto
+syntax = "proto3";
+
+package pb;
+
+option go_package = "internal/grpc/pb";
+
+message Order {
+  string id = 1;
+  double price = 2;
+  double tax = 3;
+  double final = 4;
+}
+
+message Empty {}
+
+message OrderList {
+  repeated Order orders = 1;
+}
+
+service OrderService {
+  rpc ListOrders(Empty) returns (OrderList);
+}

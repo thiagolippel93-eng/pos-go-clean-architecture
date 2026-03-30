@@ -1,0 +1,11 @@
+# internal/graphql/schema.graphql
+type Order {
+  id: ID!
+  price: Float!
+  tax: Float!
+  final: Float!
+}
+
+type Query {
+  listOrders: [Order!]!
+}
